@@ -1,0 +1,14 @@
+name: AdminMode
+version: '${version}'
+main: de.adminmode.AdminMode
+api-version: '26.2'
+description: Operators can switch their admin commands off and on with /admin
+commands:
+  admin:
+    description: Block or unblock your admin commands
+    usage: /admin
+    permission: adminmode.use
+permissions:
+  adminmode.use:
+    description: Allows /admin (operators have it by default)
+    default: op

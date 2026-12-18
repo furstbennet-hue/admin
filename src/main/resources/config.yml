@@ -1,0 +1,29 @@
+# ======================================================================
+#  AdminMode - config.yml
+#  /admin switches an operator between ADMIN MODE and PLAYER MODE.
+#  The operator status is NOT removed. In player mode every command that a normal player
+#  (without operator status) could not use is hidden from the command list and blocked.
+#  /admin again unblocks everything.
+#  After changes: restart the server (or reload the plugin).
+# ======================================================================
+
+# true  = player mode is remembered across relogs and server restarts until the admin types /admin again
+# false = player mode ends when the admin leaves the server
+persist-across-restarts: true
+
+# Commands that stay BLOCKED in player mode even though the server thinks normal players may use them
+# (e.g. plugin commands that check ranks themselves). Names without "/", aliases are covered by the real name.
+blocked-commands:
+  - rank
+  - smpcore
+
+# Commands that stay USABLE in player mode even though they need a permission
+allowed-commands: []
+
+# Remove blocked commands from the tab-completion list as well
+hide-blocked-commands: true
+
+messages:
+  disabled: "<yellow>Admin mode <red>OFF<yellow>. Your admin commands are blocked, you only see the commands normal players can use. Type <white>/admin<yellow> to unblock them."
+  enabled: "<yellow>Admin mode <green>ON<yellow>. All of your admin commands are unblocked again."
+  blocked: "<red>That command is blocked while admin mode is off. Type <white>/admin<red> to unblock your admin commands."
